@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/*
+ * Restock design tokens.
+ * Source of truth: docs/Restock Engineering Handbook §5 (Design tokens).
+ * `static` keeps every token in the output even when a screen does not use it yet.
+ */
+@theme static {
+  --color-primary: #143d3a;
+  --color-primary-hover: #0c2826;
+  --color-accent: #f2a23a;
+  --color-mint: #d7ede8;
+  --color-canvas: #f6f8f7;
+  --color-surface: #ffffff;
+  --color-border: #d5e0dd;
+  --color-muted: #4f6461;
+  --color-success: #1f7a4d;
+  --color-warning: #8a5a00;
+  --color-danger: #b3362b;
+  --color-info: #1d5f8a;
+
+  /* Adaptive text color (brand dark mode). Additive to the handbook tokens. */
+  --color-ink: #143d3a;
+
+  --font-heading: "Figtree Variable", "Figtree", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-body text-ink antialiased;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-heading;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #143d3a;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Brand dark mode. Keeps the handbook's palette while matching the logo assets. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #0b1b19;
+    --color-surface: #102a27;
+    --color-border: #24403b;
+    --color-muted: #9fb6b1;
+    --color-ink: #e6f2ef;
+    --color-mint: #16302c;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

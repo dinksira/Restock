@@ -1,0 +1,14 @@
+﻿Layer,Choice,Why,Note
+Architecture,Modular monolith in TypeScript,Easier for a small team than microservices,
+Runtime,Node.js 26,Long-term support release,Keep security patches current
+Frontend,"React, Vite, TypeScript",The loader already works with it,
+UI,"Tailwind CSS, shadcn/ui",Easy to apply the design tokens,
+Data and forms,"TanStack Query and Table, React Hook Form, Zod","Covers lists, caching and validation",
+Backend,NestJS with a REST API,Built-in structure for modules and role checks,Django is a sound choice if you know Python better
+Database,PostgreSQL 18,Transactions and constraints protect stock and money,"19 is new, let it mature"
+Data access,Prisma plus raw SQL,Raw SQL for row locks and heavy reports,
+Background jobs,Redis and BullMQ,"Emails, PDFs, reorder calculations",Add with the first background job
+File storage,S3-compatible storage,Invoices and product images,
+Testing,"Vitest, Playwright",Business rules and full user flows,
+Deployment,"Docker, GitHub Actions, Caddy",Repeatable releases with automatic HTTPS,
+Monitoring,"Sentry, structured logs, uptime checks",Hear about failures early,

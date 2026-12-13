@@ -1,0 +1,16 @@
+{
+  "name": "restock",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Restock - inventory, purchasing and sales ERP for small wholesale and retail businesses",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @restock/web",
+    "build": "npm run build -w @restock/web",
+    "preview": "npm run preview -w @restock/web",
+    "typecheck": "npm run typecheck -w @restock/web"
+  }
+}
